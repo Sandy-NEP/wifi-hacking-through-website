@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WiFi Security Platform - Educational Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-wifi"></i>
+                <h1>WiFi Security Platform</h1>
+            </div>
+            <div class="status-bar">
+                <span class="status" id="status">Ready</span>
+                <div class="connection-indicator" id="connection"></div>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="scanner">
+                <i class="fas fa-search"></i> Network Scanner
+            </button>
+            <button class="tab-btn" data-tab="bruteforce">
+                <i class="fas fa-key"></i> Brute Force
+            </button>
+            <button class="tab-btn" data-tab="analysis">
+                <i class="fas fa-chart-line"></i> Analysis
+            </button>
+            <button class="tab-btn" data-tab="education">
+                <i class="fas fa-graduation-cap"></i> Education
+            </button>
+        </nav>
+
+        <main class="main-content">
+            <!-- Network Scanner Tab -->
+            <div class="tab-content active" id="scanner">
+                <div class="section-header">
+                    <h2><i class="fas fa-radar"></i> WiFi Network Scanner</h2>
+                    <button class="btn btn-primary" id="scanBtn">
+                        <i class="fas fa-sync"></i> Start Scan
+                    </button>
+                </div>
+                
+                <div class="scan-progress" id="scanProgress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <p>Scanning for networks...</p>
+                </div>
+
+                <div class="networks-container" id="networksContainer">
+                    <div class="empty-state">
+                        <i class="fas fa-wifi"></i>
+                        <p>Click "Start Scan" to discover nearby WiFi networks</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brute Force Tab -->
+            <div class="tab-content" id="bruteforce">
+                <div class="section-header">
+                    <h2><i class="fas fa-key"></i> Brute Force Attack Simulator</h2>
+                    <div class="attack-controls">
+                        <select id="attackMode" class="select-input">
+                            <option value="fast">Fast Mode (100ms delay)</option>
+                            <option value="normal">Normal Mode (500ms delay)</option>
+                        </select>
+                        <button class="btn btn-danger" id="startAttackBtn" disabled>
+                            <i class="fas fa-play"></i> Start Attack
+                        </button>
+                    </div>
+                </div>
+
+                <div class="target-selection">
+                    <h3>Select Target Network</h3>
+                    <div id="targetNetworks" class="target-list">
+                        <p class="info-text">Scan for networks first to select a target</p>
+                    </div>
+                </div>
+
+                <div class="attack-progress" id="attackProgress" style="display: none;">
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="attackProgressBar"></div>
+                        </div>
+                        <div class="progress-stats">
+                            <span>Attempts: <span id="attemptCount">0</span></span>
+                            <span>Current: <span id="currentPassword">-</span></span>
+                            <span>Speed: <span id="attackSpeed">0</span> attempts/sec</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="attack-results" id="attackResults"></div>
+            </div>
+
+            <!-- Analysis Tab -->
+            <div class="tab-content" id="analysis">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-line"></i> Security Analysis</h2>
+                </div>
+                
+                <div class="analysis-grid">
+                    <div class="analysis-card">
+                        <h3><i class="fas fa-shield-alt"></i> Security Overview</h3>
+                        <div id="securityOverview">
+                            <p>Scan networks to view security analysis</p>
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-card">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Vulnerabilities</h3>
+                        <div id="vulnerabilities">
+                            <p>No vulnerabilities detected yet</p>
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-card">
+                        <h3><i class="fas fa-recommendations"></i> Recommendations</h3>
+                        <div id="recommendations">
+                            <p>Security recommendations will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education Tab -->
+            <div class="tab-content" id="education">
+                <div class="section-header">
+                    <h2><i class="fas fa-graduation-cap"></i> WiFi Security Education</h2>
+                </div>
+                
+                <div class="education-content">
+                    <div class="education-card">
+                        <h3><i class="fas fa-lock"></i> WiFi Security Protocols</h3>
+                        <div class="protocol-info">
+                            <div class="protocol">
+                                <h4>WEP (Wired Equivalent Privacy)</h4>
+                                <p>Outdated and vulnerable. Uses RC4 encryption with weak key management.</p>
+                                <span class="security-level danger">Very Weak</span>
+                            </div>
+                            <div class="protocol">
+                                <h4>WPA (WiFi Protected Access)</h4>
+                                <p>Improvement over WEP but still has vulnerabilities in TKIP.</p>
+                                <span class="security-level warning">Weak</span>
+                            </div>
+                            <div class="protocol">
+                                <h4>WPA2 (WiFi Protected Access 2)</h4>
+                                <p>Uses AES encryption. Secure when properly configured.</p>
+                                <span class="security-level good">Strong</span>
+                            </div>
+                            <div class="protocol">
+                                <h4>WPA3 (WiFi Protected Access 3)</h4>
+                                <p>Latest standard with enhanced security features.</p>
+                                <span class="security-level excellent">Very Strong</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="education-card">
+                        <h3><i class="fas fa-bug"></i> Common Attack Vectors</h3>
+                        <ul class="attack-list">
+                            <li><strong>Brute Force:</strong> Systematically trying password combinations</li>
+                            <li><strong>Dictionary Attack:</strong> Using common passwords from wordlists</li>
+                            <li><strong>WPS PIN Attack:</strong> Exploiting WPS vulnerabilities</li>
+                            <li><strong>Evil Twin:</strong> Creating fake access points</li>
+                            <li><strong>Deauth Attack:</strong> Forcing clients to disconnect</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="education-card">
+                        <h3><i class="fas fa-shield-alt"></i> Security Best Practices</h3>
+                        <ul class="best-practices">
+                            <li>Use WPA3 or WPA2 with AES encryption</li>
+                            <li>Create strong, unique passwords (12+ characters)</li>
+                            <li>Disable WPS if not needed</li>
+                            <li>Regularly update router firmware</li>
+                            <li>Use MAC address filtering for additional security</li>
+                            <li>Enable network isolation for guest networks</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p><i class="fas fa-info-circle"></i> This is an educational platform for learning WiFi security concepts. All attacks are simulated.</p>
+        </footer>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
